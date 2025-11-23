@@ -1,5 +1,13 @@
 public class MatrizInversa {
 
+    public static void imprimirMatriz(double[][] m) {
+        for (double[] fila : m) {
+            for (double v : fila) {
+                System.out.printf("%10.4f ", v);
+            }
+            System.out.println();
+        }
+    }
     // Método Gauss-Jordan
     public static double[][] inversa(double[][] A) {
         int n = A.length;
