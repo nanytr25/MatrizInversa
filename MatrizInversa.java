@@ -1,0 +1,46 @@
+public class MatrizInversa {
+
+    // Método Gauss-Jordan
+    public static double[][] inversa(double[][] A) {
+        int n = A.length;
+        double[][] aug = new double[n][2*n];
+
+        for (int i=0; i<n; i++){
+            for (int j=0; j<n; j++){
+                aug[i][j] = A[i][j];
+            }
+            aug[i][i+n] = 1;
+        }
+
+        for (int i=0; i<n; i++){
+            double pivote = aug[i][i];
+            if (pivote == 0){
+                throw new ArithmeticException("La matriz no tiene inversa");
+            }
+
+
+            for (int j=0; j<2*n; j++){
+                aug[i][j] /= pivote;
+            }
+
+
+            for (int k=0; k<n; k++){
+                if (k != i){
+                    double factor = aug[k][i];
+                    for (int j=0; j<2*n; j++){
+                        aug[k][j] -= factor * aug[i][j];
+                    }
+                }
+            }
+        }
+
+        double[][] inv = new double[n][n];
+        for (int i=0; i<n; i++){
+            for (int j=0; j<n; j++){
+                inv[i][j] = aug[i][j+n];
+            }
+        }
+
+        return inv;
+    }
+}
