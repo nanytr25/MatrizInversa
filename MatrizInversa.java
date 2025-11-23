@@ -1,5 +1,20 @@
 public class MatrizInversa {
 
+    // Convierte un arreglo de Strings con espacios en matriz numérica
+    public static double[][] convertir(String[] lineas) {
+        int n = lineas.length;
+        double[][] matriz = new double[n][n];
+
+        for (int i = 0; i < n; i++) {
+            String[] valores = lineas[i].trim().split("\\s+");
+            for (int j = 0; j < n; j++) {
+                matriz[i][j] = Double.parseDouble(valores[j]);
+            }
+        }
+
+        return matriz;
+    }
+
     public static void imprimirMatriz(double[][] m) {
         for (double[] fila : m) {
             for (double v : fila) {
